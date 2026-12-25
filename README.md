@@ -7,7 +7,8 @@ MouseTracer Step 20.10 の readme に書かれた機能と `.tra` ファイル�
 
 ## 使い方
 
-`Tenazori.exe` を起動します（64 ビット版 Windows 用）。exe はリポジトリに含めていないため、下の「開発」の手順で作ります。
+[Releases](https://github.com/EbiSenbei/Tenazori/releases/latest) から zip をダウンロードし、書き込みできるフォルダーに展開して `Tenazori.exe` を起動します（64 ビット版 Windows 用）。
+exe に電子署名がないため、初回の起動時に Windows の警告が出ることがあります。
 .NET ランタイムを同梱するため、インストールは不要で、この exe だけで動きます。
 
 同梱した .NET は Windows Update では更新されません。.NET の修正を取り込むには作り直してください。
@@ -99,3 +100,7 @@ dotnet publish src/Tenazori -c Release -r win-x64 --self-contained true -p:Publi
 `python design/icon/make_icon.py`（Python と Pillow が必要）で、`src/Tenazori/Assets/tenazori.ico` を作り直せます。
 
 記録ファイル（`.tenazori`、`.tra`）は入力した文字を含むことがあるため、Git の対象外にしています。
+
+## ライセンス
+
+[MIT License](LICENSE) です。配布する exe には .NET ランタイムが含まれます。その著作権表示は、zip の `licenses` フォルダーにあります。
