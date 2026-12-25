@@ -93,6 +93,7 @@ dotnet publish src/Tenazori -c Release -r win-x64 --self-contained true -p:Publi
 | `tests/Tenazori.Tests/` | 自動テスト |
 | `docs/` | 製品サイト（GitHub Pages 用） |
 | `design/` | 画面の完成イメージ（検討時のもの。キーの表記は現在と異なります） |
+| `design/og/` | リンクを貼ったときに出る画像（`docs/images/og.png`）の元データ |
 | `design/icon/` | アイコンを描くスクリプトと、検討時の候補 |
 | `dist-standalone/` | 作った exe と、利用者の記録・設定（Git の対象外） |
 | `backup/` | 以前の exe の控え（Git の対象外） |
