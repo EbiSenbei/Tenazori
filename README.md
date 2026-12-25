@@ -2,6 +2,8 @@
 
 マウスとキーボードの操作を記録し、なぞるように再生する Windows 用アプリです（.NET 10 / Windows Forms）。
 
+製品サイト: https://ebisenbei.github.io/Tenazori/
+
 ## 使い方
 
 [Releases](https://github.com/EbiSenbei/Tenazori/releases/latest) から zip をダウンロードし、書き込みできるフォルダーに展開して `Tenazori.exe` を起動します（64 ビット版 Windows 用）。
@@ -89,6 +91,7 @@ dotnet publish src/Tenazori -c Release -r win-x64 --self-contained true -p:Publi
 |---|---|
 | `src/Tenazori/` | アプリ本体 |
 | `tests/Tenazori.Tests/` | 自動テスト |
+| `docs/` | 製品サイト（GitHub Pages 用） |
 | `design/` | 画面の完成イメージ（検討時のもの。キーの表記は現在と異なります） |
 | `design/icon/` | アイコンを描くスクリプトと、検討時の候補 |
 | `dist-standalone/` | 作った exe と、利用者の記録・設定（Git の対象外） |

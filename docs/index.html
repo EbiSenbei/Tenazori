@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tenazori（テナゾリ） - マウスとキーボードの操作を記録して再生</title>
+<meta name="description" content="マウスとキーボードの操作を記録し、そのままなぞって再生する Windows 用の無料アプリです。インストールは不要です。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tenazori（テナゾリ）">
+<meta property="og:description" content="マウスとキーボードの操作を記録し、そのままなぞって再生する Windows 用の無料アプリ">
+<meta property="og:url" content="https://ebisenbei.github.io/Tenazori/">
+<meta property="og:image" content="https://ebisenbei.github.io/Tenazori/images/icon.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="style.css">
+<script src="demo.js" defer></script>
+<script src="trail.js" defer></script>
+</head>
+<body>
+<div class="opening">
+<header class="top wrap">
+  <a class="brand" href="./"><img src="images/icon.png" alt="" width="32" height="32">Tenazori</a>
+  <nav aria-label="ページ内">
+    <a href="#use">使い方</a>
+    <a href="#caution">ご注意</a>
+    <a href="https://github.com/EbiSenbei/Tenazori">GitHub</a>
+  </nav>
+</header>
+
+<section class="hero wrap">
+    <div class="intro">
+      <h1>一度やった操作を、<br>そのままなぞる。</h1>
+      <p class="lead">Tenazori（テナゾリ）は、マウスとキーボードの操作を記録して再生する Windows 用のアプリです。同じ手順のくり返しを任せられます。</p>
+      <a class="button download" href="https://github.com/EbiSenbei/Tenazori/releases/download/v1.0.0/Tenazori-1.0.0-win-x64.zip">無料でダウンロード</a>
+      <p class="meta">バージョン 1.0.0、zip 約 44 MB<br>64 ビット版 Windows 用、インストール不要</p>
+    </div>
+
+    <div class="demo" data-state="idle">
+      <div class="band">
+        <span id="demo-state" role="status">見本</span>
+        <span id="demo-time">0:00.0</span>
+      </div>
+      <div class="pad">
+        <canvas id="pad" role="img" aria-label="マウスの動きを記録して再生する体験用の枠"></canvas>
+        <p id="demo-hint">「記録」を押して、この枠の中でマウスや指を動かしてみてください</p>
+      </div>
+      <div class="controls">
+        <button class="button rec" id="demo-rec" type="button">● 記録</button>
+        <button class="button play" id="demo-play" type="button">▶ 再生</button>
+      </div>
+      <p class="note">この枠の中の動きだけを使う体験版です。どこにも送信、保存しません。</p>
+    </div>
+  </section>
+</div>
+
+<main>
+  <svg class="trail" aria-hidden="true">
+    <path class="recorded"/><path class="replayed"/>
+    <circle class="start" r="9"/>
+    <path class="cursor" d="M0 0V26L6.2 20.4L10.5 30L15.9 27.4L11.7 18.3L19.8 17.6Z"/>
+  </svg>
+
+  <section id="use">
+    <div class="wrap">
+    <h2>使い方</h2>
+    <ol class="steps">
+      <li>
+        <img src="images/recording.png" alt="記録中の画面。赤い帯に経過時間と、クリック、キー、ホイールの回数が出ている" width="440" height="308" loading="lazy">
+        <div>
+          <h3>記録する</h3>
+          <p><kbd>Alt</kbd>+<kbd>R</kbd> を押すと、3 秒後に記録が始まります。いつもどおりに操作して、もう一度 <kbd>Alt</kbd>+<kbd>R</kbd> で終わりです。</p>
+          <p>マウスの移動とクリック、ホイール、キー入力を記録します。</p>
+        </div>
+      </li>
+      <li>
+        <img src="images/playing.png" alt="再生中の画面。青緑の帯に経過時間と、3 回中の 1 回目であることが出ている" width="440" height="255" loading="lazy">
+        <div>
+          <h3>再生する</h3>
+          <p><kbd>Alt</kbd>+<kbd>P</kbd> で、記録した操作をなぞります。止めたいときは <kbd>Esc</kbd> です。もう一度再生すると、続きから始まります。</p>
+        </div>
+      </li>
+    </ol>
+    </div>
+  </section>
+
+  <section class="window">
+    <div class="wrap">
+    <img src="images/details.png" alt="Tenazori の画面。記録と再生のボタンの下に、速さやくり返しなどの設定が並んでいる" width="440" height="651" loading="lazy">
+    <div>
+      <h2>設定は、ひとつの画面に</h2>
+      <dl>
+        <dt>再生の速さ</dt><dd>0.25 倍から 10 倍まで選べます。</dd>
+        <dt>くり返し</dt><dd>回数を決めるか、止めるまで続けられます。</dd>
+        <dt>途中から再生</dt><dd>つまみを動かして、好きな位置から始められます。</dd>
+        <dt>前の記録に戻す</dt><dd>うっかり記録し直しても、直前の記録に戻せます。</dd>
+        <dt>再生位置の調整</dt><dd>ウィンドウの位置が変わったときに、全体を上下左右にずらせます。</dd>
+        <dt>複数の画面</dt><dd>2 台以上のモニターにまたがる操作も記録できます。</dd>
+      </dl>
+    </div>
+    </div>
+  </section>
+
+  <section id="caution" class="caution">
+    <div class="wrap">
+      <h2>使う前に知っておいてほしいこと</h2>
+      <ul>
+        <li><strong>パスワードも記録されます。</strong>入力した文字は、暗号化されずにファイルへ保存されます。パスワードを入力するときは「キーボードも記録する」をオフにしてください。</li>
+        <li><strong>ボタンや文字を見分けて動くわけではありません。</strong>記録したときと同じ位置をなぞるため、ウィンドウの場所や大きさをそろえてから再生してください。</li>
+        <li><strong>初回に Windows の警告が出ることがあります。</strong>exe に電子署名がないためです。ソースコードは GitHub で公開しています。</li>
+        <li><strong>起動中は、ほかのアプリで Alt+R と Alt+P を使えません。</strong></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="get">
+    <div class="wrap">
+    <img src="images/icon.png" alt="" width="112" height="112" loading="lazy">
+    <h2>くり返しは、Tenazori に。</h2>
+    <p>zip を書き込みできるフォルダーに展開して、Tenazori.exe を起動してください。設定と、最後の記録も同じフォルダーに保存されます。</p>
+    <a class="button download" id="goal" href="https://github.com/EbiSenbei/Tenazori/releases/download/v1.0.0/Tenazori-1.0.0-win-x64.zip">Tenazori 1.0.0 をダウンロード</a>
+    <p class="meta"><a href="https://github.com/EbiSenbei/Tenazori/releases">すべてのバージョン</a><a href="https://github.com/EbiSenbei/Tenazori#readme">詳しい説明書</a><a href="https://github.com/EbiSenbei/Tenazori/issues">不具合の報告</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p class="wrap">© 2026 EbiSenbei　<a href="https://github.com/EbiSenbei/Tenazori/blob/main/LICENSE">MIT License</a></p>
+</footer>
+</body>
+</html>
