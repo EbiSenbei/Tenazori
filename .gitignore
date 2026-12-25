@@ -1,0 +1,17 @@
+# ビルドで作られるもの
+bin/
+obj/
+TestResults/
+__pycache__/
+
+# exe と控え
+dist-standalone/
+backup/
+
+# 記録ファイル（パスワードなどの入力内容を含むことがある）
+*.tenazori
+*.tra
+
+# エディターの個人設定
+.vs/
+*.user
